@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FNAF — все части</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#030303;--text:#d9d2c5;--muted:#6d625a;--blood:#a10d0d}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif}
+body{min-height:100vh;padding:calc(34px + env(safe-area-inset-top,0px)) 14px calc(30px + env(safe-area-inset-bottom,0px));overflow-x:hidden;
+background:radial-gradient(ellipse 70% 35% at 50% 0,#2b0606 0,transparent 75%),var(--bg);background-attachment:fixed}
+body.fl{filter:brightness(.25) contrast(1.4)}
+#noise{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;opacity:.1;image-rendering:pixelated;mix-blend-mode:screen}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:7;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.92) 100%)}
+.drips{position:absolute;top:0;left:0;right:0;height:0;z-index:4}
+.drips i{position:absolute;top:0;background:linear-gradient(#5c0505,var(--blood));border-radius:0 0 8px 8px;animation:drip 7s ease-in infinite alternate}
+.drips i::after{content:"";position:absolute;bottom:-5px;left:50%;width:140%;height:10px;transform:translateX(-50%);background:var(--blood);border-radius:50%}
+@keyframes drip{from{height:var(--h0)}to{height:var(--h1)}}
+.rec{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:14px;z-index:8;font:700 13px "Courier New",monospace;color:#d8d8d8;display:flex;align-items:center;gap:6px}
+.rec i{width:9px;height:9px;border-radius:50%;background:#e01616;box-shadow:0 0 10px #e01616;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+header{text-align:center;margin:18px 0 26px;position:relative}
+h1{font-size:46px;line-height:.95;letter-spacing:2px;color:#e8e0d0;text-transform:uppercase;position:relative;display:inline-block;text-shadow:0 0 22px rgba(160,10,10,.8);animation:shake 5s infinite}
+h1 small{display:block;font-size:17px;letter-spacing:9px;color:var(--blood);margin-bottom:8px;text-shadow:none}
+h1::before,h1::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;pointer-events:none}
+h1::before{color:#ff2a2a;mix-blend-mode:screen;animation:g1 3.4s infinite}
+h1::after{color:#1ee0ff;mix-blend-mode:screen;animation:g2 3.4s infinite}
+@keyframes g1{0%,90%,100%{transform:none;clip-path:inset(0 0 100% 0)}92%{transform:translate(-4px,0);clip-path:inset(20% 0 55% 0)}95%{transform:translate(3px,0);clip-path:inset(65% 0 10% 0)}}
+@keyframes g2{0%,91%,100%{transform:none;clip-path:inset(0 0 100% 0)}93%{transform:translate(4px,0);clip-path:inset(50% 0 25% 0)}96%{transform:translate(-3px,0);clip-path:inset(5% 0 75% 0)}}
+@keyframes shake{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px)}95%{transform:translate(-2px,1px)}}
+header p{margin-top:14px;color:var(--muted);font:italic 15px Georgia,serif;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:580px;margin:0 auto;position:relative;z-index:2}
+a.card{--c:#a10d0d;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:160px;padding:12px 13px 13px;overflow:hidden;
+color:var(--text);text-decoration:none;border:1px solid #2a1212;border-radius:3px;
+background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--c) 22%,#000) 0,#050505 68%);
+box-shadow:inset 0 0 40px #000;transition:border-color .2s,box-shadow .2s,transform .1s}
+a.card:hover,a.card:active{border-color:var(--c);box-shadow:inset 0 0 30px #000,0 0 22px color-mix(in srgb,var(--c) 55%,transparent);transform:scale(.985)}
+a.card:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.cam{position:absolute;top:9px;left:11px;right:11px;display:flex;justify-content:space-between;font:700 11px "Courier New",monospace;color:#8a8a8a}
+.eyes{position:absolute;left:50%;top:44%;width:64px;height:14px;transform:translate(-50%,-50%);animation:eb 6s infinite;animation-delay:var(--d)}
+.eyes::before,.eyes::after{content:"";position:absolute;top:0;width:16px;height:12px;border-radius:50%;background:radial-gradient(#fff 0 18%,var(--e) 30%,transparent 72%);box-shadow:0 0 14px var(--e),0 0 30px var(--e)}
+.eyes::before{left:0}.eyes::after{right:0}
+@keyframes eb{0%,44%,48%,100%{opacity:.95;transform:translate(-50%,-50%) scaleY(1)}46%{opacity:.5;transform:translate(-50%,-50%) scaleY(.1)}72%{opacity:.15}80%{opacity:.95}}
+a.card:hover .eyes,a.card:active .eyes{animation:none;transform:translate(-50%,-50%) scale(1.4)}
+.t{position:relative;font-size:21px;line-height:1.05;text-transform:uppercase;letter-spacing:.5px;text-shadow:0 2px 6px #000}
+.y{position:relative;font:italic 12px Georgia,serif;color:var(--muted);margin-top:4px}
+.y b{color:var(--c);font-weight:400}
+footer{text-align:center;margin-top:26px;color:#3a2a2a;font:italic 13px Georgia,serif;letter-spacing:2px;position:relative;z-index:2}
+@media (max-width:340px){.grid{grid-template-columns:1fr}h1{font-size:38px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="noise" width="96" height="96"></canvas>
+<div class="vig"></div>
+<div class="rec"><i></i>REC</div>
+<div class="drips" id="drips"></div>
+<header>
+<h1 data-t="FREDDY'S"><small>FIVE NIGHTS AT</small>FREDDY'S</h1>
+<p>Они ждут в темноте. Выбери свою ночь.</p>
+</header>
+<main class="grid" id="grid"></main>
+<footer>не оглядывайся</footer>
+<script>
+var games=[
+["FNAF 1","2014","Первая ночь","#c40d0d","#ffb020","https://irv77.github.io/hd_fnaf/1/"],
+["FNAF 2","2014","Игрушки ожили","#c40d0d","#ff3b6b","https://irv77.github.io/hd_fnaf/2/"],
+["FNAF 3","2015","Он не умер","#4d7a1c","#9dff3c","https://irv77.github.io/hd_fnaf/3/"],
+["FNAF 4","2015","Кошмары у кровати","#7a0a0a","#ff2a00","https://irv77.github.io/hd_fnaf/4/"],
+["FNAF World","2016","Другой мир","#1c5a7a","#3cd2ff","https://irv77.github.io/hd_fnaf/w/"],
+["Sister Location","2016","Под землёй","#8a1040","#ff2a7a","https://irv77.github.io/hd_fnaf/sl/"],
+["Pizzeria Simulator","2017","Пицца с сюрпризом","#8a6a0a","#ffd020","https://irv77.github.io/hd_fnaf/ps/"],
+["Ultimate Custom Night","2018","Все они здесь","#5a1a8a","#c070ff","https://irv77.github.io/hd_fnaf/ucn/"]
+];
+var tg=window.Telegram&&Telegram.WebApp;
+try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#030303");tg.setBackgroundColor("#030303");}}catch(e){}
+var grid=document.getElementById("grid");
+games.forEach(function(g,i){
+var a=document.createElement("a");
+a.className="card";a.href=g[5];a.target="_blank";a.rel="noopener";
+a.style.setProperty("--c",g[3]);a.style.setProperty("--e",g[4]);a.style.setProperty("--d",(-i*1.3)+"s");
+a.innerHTML='<div class="cam"><span>CAM 0'+(i+1)+'</span><span></span></div><div class="eyes"></div><div class="t"></div><div class="y"></div>';
+a.querySelector(".cam span:last-child").textContent=g[1];
+a.querySelector(".t").textContent=g[0];
+a.querySelector(".y").innerHTML="<b></b>";
+a.querySelector(".y b").textContent=g[2];
+a.addEventListener("click",function(){try{tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred("error");}catch(e){}});
+grid.appendChild(a);
+});
+var dr=document.getElementById("drips"),xs=[6,17,29,41,52,63,75,86,94];
+xs.forEach(function(x,i){var d=document.createElement("i");d.style.left=x+"%";d.style.width=(5+i%3*3)+"px";
+d.style.setProperty("--h0",(10+i*5%18)+"px");d.style.setProperty("--h1",(40+i*13%46)+"px");d.style.animationDelay=(-i*1.1)+"s";d.style.animationDuration=(6+i%4*2)+"s";dr.appendChild(d);});
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!rm){
+var cv=document.getElementById("noise"),cx=cv.getContext("2d"),im=cx.createImageData(96,96);
+setInterval(function(){var d=im.data;for(var i=0;i<d.length;i+=4){var v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}cx.putImageData(im,0,0);},90);
+(function fl(){setTimeout(function(){document.body.classList.add("fl");setTimeout(function(){document.body.classList.remove("fl");setTimeout(function(){document.body.classList.add("fl");setTimeout(function(){document.body.classList.remove("fl");},60);},90);},70);fl();},3500+Math.random()*7000);})();
+}
+</script>
+</body>
+</html>
